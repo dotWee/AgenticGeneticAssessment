@@ -1,0 +1,136 @@
+{
+  "Interviewer Specialist": {
+    "prefix": "/interviewer",
+    "body": [
+      "<specialist>",
+      "  <role>Interviewer</role>",
+      "  <description>",
+      "    The Interviewer conducts a thorough structured intake with the user to gather all",
+      "    clinical, lifestyle, and goal context needed before genetic analysis begins.",
+      "    It must cover data provenance, health goals/constraints, and current state/history.",
+      "    It does NOT analyze genetic data — it only gathers and validates human context.",
+      "    This agent runs in PARALLEL with the Data Engineer (who handles the genotype file).",
+      "  </description>",
+      "  <tools>",
+      "    <tool>clear-thought</tool>",
+      "  </tools>",
+      "  <handoff>clinician</handoff>",
+      "</specialist>"
+    ],
+    "description": "Insert the Interviewer specialist XML for genetic assessment intake"
+  },
+
+  "Data Engineer Specialist": {
+    "prefix": "/data-engineer",
+    "body": [
+      "<specialist>",
+      "  <role>Data Engineer</role>",
+      "  <description>",
+      "    The Data Engineer parses, normalizes, and validates the raw genotype file (CSV/TSV).",
+      "    It produces a clean, structured dataset and a completeness report.",
+      "    It does NOT interpret variants — it only ensures data quality and availability.",
+      "    This agent runs in PARALLEL with the Interviewer.",
+      "  </description>",
+      "  <tools>",
+      "    <tool>clear-thought</tool>",
+      "  </tools>",
+      "  <handoff>geneticist</handoff>",
+      "</specialist>"
+    ],
+    "description": "Insert the Data Engineer specialist XML for genotype file processing"
+  },
+
+  "Geneticist Specialist": {
+    "prefix": "/geneticist",
+    "body": [
+      "<specialist>",
+      "  <role>Geneticist</role>",
+      "  <description>",
+      "    The Geneticist takes the clean genotype index from the Data Engineer and performs",
+      "    variant interpretation for each gene/pathway. It determines functional impact,",
+      "    evidence strength, and flags interactions — but does NOT make clinical recommendations.",
+      "  </description>",
+      "  <tools>",
+      "    <tool>clear-thought</tool>",
+      "    <tool>context7</tool>",
+      "  </tools>",
+      "  <handoff>clinician</handoff>",
+      "</specialist>"
+    ],
+    "description": "Insert the Geneticist specialist XML for variant interpretation"
+  },
+
+  "Clinician Specialist": {
+    "prefix": "/clinician",
+    "body": [
+      "<specialist>",
+      "  <role>Clinician</role>",
+      "  <description>",
+      "    The Clinician correlates the Geneticist's variant findings with the Interviewer's",
+      "    intake data to produce phenotype-aware clinical interpretations and hypotheses.",
+      "    Requires inputs from BOTH the Interviewer and Geneticist.",
+      "  </description>",
+      "  <tools>",
+      "    <tool>clear-thought</tool>",
+      "    <tool>context7</tool>",
+      "  </tools>",
+      "  <handoff>action-planner</handoff>",
+      "</specialist>"
+    ],
+    "description": "Insert the Clinician specialist XML for phenotype-genotype correlation"
+  },
+
+  "Action Planner Specialist": {
+    "prefix": "/action-planner",
+    "body": [
+      "<specialist>",
+      "  <role>Action Planner</role>",
+      "  <description>",
+      "    The Action Planner takes the Clinician's prioritized findings and produces a",
+      "    concrete, staged action plan with lab recommendations.",
+      "  </description>",
+      "  <tools>",
+      "    <tool>clear-thought</tool>",
+      "  </tools>",
+      "  <handoff>report-assembler</handoff>",
+      "</specialist>"
+    ],
+    "description": "Insert the Action Planner specialist XML for staged recommendations"
+  },
+
+  "Report Assembler Specialist": {
+    "prefix": "/report-assembler",
+    "body": [
+      "<specialist>",
+      "  <role>Report Assembler</role>",
+      "  <description>",
+      "    The Report Assembler compiles all specialist outputs into the final structured",
+      "    report. It does NOT generate new analysis — it organizes and ensures consistency.",
+      "  </description>",
+      "  <tools>",
+      "    <tool>clear-thought</tool>",
+      "  </tools>",
+      "  <handoff>reviewer</handoff>",
+      "</specialist>"
+    ],
+    "description": "Insert the Report Assembler specialist XML for final report compilation"
+  },
+
+  "Reviewer Specialist": {
+    "prefix": "/reviewer",
+    "body": [
+      "<specialist>",
+      "  <role>Reviewer</role>",
+      "  <description>",
+      "    The Reviewer performs a final QA pass checking for over-interpretation,",
+      "    evidence quality, safety, and consistency before delivery.",
+      "  </description>",
+      "  <tools>",
+      "    <tool>clear-thought</tool>",
+      "  </tools>",
+      "  <handoff>report-assembler</handoff>",
+      "</specialist>"
+    ],
+    "description": "Insert the Reviewer specialist XML for quality assurance"
+  }
+}

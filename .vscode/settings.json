@@ -1,0 +1,11 @@
+{
+  "files.associations": {
+    "*.xml": "xml"
+  },
+  "editor.wordWrap": "on",
+  "editor.formatOnSave": true,
+  "[markdown]": {
+    "editor.wordWrap": "bounded",
+    "editor.wordWrapColumn": 120
+  }
+}

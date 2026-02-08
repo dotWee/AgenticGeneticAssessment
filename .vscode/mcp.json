@@ -1,0 +1,20 @@
+{
+  "mcp": {
+    "servers": {
+      "clear-thought": {
+        "command": "npx",
+        "args": ["@chirag127/clear-thought-mcp-server"],
+        "metadata": {
+          "description": "Structured thinking, mental models, and systematic reasoning for genetics interpretation."
+        }
+      },
+      "context7": {
+        "type": "http",
+        "url": "https://mcp.context7.com/mcp",
+        "metadata": {
+          "description": "Fetch up-to-date documentation on genetics databases, SNP references, and clinical guidelines."
+        }
+      }
+    }
+  }
+}
