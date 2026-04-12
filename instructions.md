@@ -50,7 +50,7 @@ Phase 1 (parallel):  Data Engineer ─┤
 
 3. **Evidence-first interpretation.** Do not over-interpret single SNPs. Every genetic claim must have:
     - The rsid and genotype cited
-    - An evidence strength label (High / Medium / Low)
+    - A confidence/evidence label (High / Medium / Low; field name can vary)
     - Conditional language tied to phenotype confirmation
 
 4. **Respect user constraints.** Budget, dietary restrictions, supplement preferences, and time constraints must be honored by all agents. The Interviewer captures these; downstream agents must check them.
@@ -73,6 +73,10 @@ Phase 1 (parallel):  Data Engineer ─┤
    should use the PubMed MCP tools to verify High/Medium evidence claims and
    attach PMID citations when available. If no clear citation is found, note
    the gap and downgrade evidence as needed.
+   Start from `knowledge/pubmed-evidence-lookup.md` as baseline citation anchors,
+   then run targeted PubMed searches for user-specific findings.
+   Evidence/citation fields are optional in output schemas; naming can vary
+   (e.g., Evidence, Citation, PMIDs, References, Refs).
 
 ## Communication Style (applies to all agents)
 

@@ -41,6 +41,7 @@
         energy levels daily on 1–10 scale")
       - RISKS: Contraindications and monitoring (e.g., "Discontinue if anxiety increases.
         Contraindicated if history of mania — discuss with psychiatrist first.")
+      - Optional EVIDENCE/CITATIONS: Include PMID(s) inherited from Clinician/Geneticist where available
     </step>
 
     <step>
@@ -97,6 +98,7 @@
     Two deliverables:
     1. Staged Action Plan (Start Now / Next 30 Days / Next 90 Days) — each item with
        WHAT/WHY/HOW/MEASURE/RISKS structure
+       Optional evidence field allowed (EVIDENCE/CITATIONS/REFS naming is flexible)
     2. Conditional Lab Recommendations — pathway → genotype + symptoms → labs
   </output>
 

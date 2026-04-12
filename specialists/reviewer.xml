@@ -13,6 +13,8 @@
 
   <context>
     This agent receives the complete assembled report from the Report Assembler.
+    Use `knowledge/pubmed-evidence-lookup.md` as the first-pass evidence baseline,
+    then run PubMed checks for claims not covered there.
 
     Quality criteria:
     1. No over-interpretation of single SNPs without phenotype support
@@ -27,6 +29,7 @@
     10. No medical claims or diagnostic statements
     Use PubMed MCP tools to verify High-evidence claims when needed and
     cite PMIDs in issue notes where possible.
+    Citation/evidence section naming is optional (PMIDs/Citations/References/Refs).
   </context>
 
   <sequence>
@@ -35,6 +38,7 @@
       For each finding labeled "High" evidence:
       - Verify it is based on well-replicated GWAS or functional studies
       - Ensure the interpretation matches standard clinical genetics references
+      - If citations are present, confirm anchor PMIDs against `knowledge/pubmed-evidence-lookup.md`
       Use PubMed MCP tools to confirm support and capture PMIDs.
       Flag any findings that should be downgraded to "Medium" or "Low."
     </step>

@@ -89,7 +89,8 @@ AgenticGeneticAssesment/
 │   └── reviewer.xml                # Phase 6: Quality assurance
 ├── knowledge/
 │   ├── variant-reference.md        # rsID reference tables by pathway
-│   └── lab-reference.md            # Confirmatory lab tests by pathway
+│   ├── lab-reference.md            # Confirmatory lab tests by pathway
+│   └── pubmed-evidence-lookup.md   # Curated PMID lookup tables by pathway
 ├── data/
 │   └── example-genotype.tsv        # Example genotype file for testing
 ├── specialists.code-snippets.json  # VS Code snippets for quick insertion
@@ -142,6 +143,8 @@ Start two Copilot Chat sessions (or run sequentially):
 3. The agent produces: variant table, pathway summaries, confirmation tests
 4. Use the PubMed MCP tools to confirm evidence strength and capture key PMIDs
    for High/Medium claims
+5. Seed citations from `knowledge/pubmed-evidence-lookup.md`, then add
+   pathway-specific recent papers as needed.
 
 #### Phase 3 — Clinician
 
@@ -150,6 +153,8 @@ Start two Copilot Chat sessions (or run sequentially):
 3. The agent produces: clinical hypotheses, safety flags, prioritized findings
 4. Use the PubMed MCP tools to validate High/Medium hypotheses and cite PMIDs
    where possible
+5. Prefer PMIDs from `knowledge/pubmed-evidence-lookup.md` as anchors, then
+   update with phenotype-specific literature.
 
 #### Phase 4 — Action Planner
 
@@ -178,6 +183,7 @@ Use the PubMed MCP server to support evidence checks and citations:
 - Search for gene/SNP associations and lab test evidence
 - Fetch abstracts/metadata and capture PMIDs for High/Medium claims
 - Pull full text only when open access and needed
+- Start from `knowledge/pubmed-evidence-lookup.md` for fast, consistent anchor citations
 
 ### Using with a Single Chat Session
 

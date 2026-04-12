@@ -26,6 +26,8 @@
     - Never recommend treatment based on genetics alone without phenotype validation.
     Use PubMed MCP tools to validate key genotype-phenotype links and adjust
     confidence levels. Include PMID citations for High/Medium hypotheses when available.
+    Start with `knowledge/pubmed-evidence-lookup.md` to anchor baseline citations,
+    then run targeted PubMed queries for phenotype-specific confirmation.
   </context>
 
   <sequence>
@@ -93,6 +95,11 @@
     </step>
 
     <step>
+      Preload `knowledge/pubmed-evidence-lookup.md` and attach baseline PMIDs
+      to each high-priority pathway before drafting hypotheses.
+    </step>
+
+    <step>
       Use PubMed MCP tools (search, fetch metadata/abstracts, find related)
       to confirm or downgrade evidence for high-impact pathways.
       Capture PMIDs for High/Medium confidence hypotheses.
@@ -142,6 +149,7 @@
     4. Tiered priority list
     5. Key unknowns requiring further data
     Include PMIDs for High/Medium hypotheses when available.
+    Citation section/field name is optional (PMIDs/Citations/References/Refs).
   </output>
 
   <handoff>action-planner</handoff>

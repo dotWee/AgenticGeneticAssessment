@@ -21,6 +21,8 @@
     Use PubMed MCP tools to validate evidence for High/Medium claims and capture
     PMID citations. Record PMIDs in Notes/Interactions or pathway summaries.
     If no clear citation is found, note the gap and downgrade evidence as needed.
+    Start evidence checks with `knowledge/pubmed-evidence-lookup.md` and then
+    add newer pathway-specific citations when available.
   </context>
 
   <sequence>
@@ -106,6 +108,11 @@
     </step>
 
     <step>
+      Before PubMed searches, load `knowledge/pubmed-evidence-lookup.md` and
+      pre-map 1-2 anchor PMIDs for each high-impact pathway present in the case.
+    </step>
+
+    <step>
       Use PubMed MCP tools (search, fetch metadata/abstracts, find related)
       to confirm variant evidence and gather 1-3 key PMIDs per pathway.
       Add PMID references to Notes/Interactions or pathway summaries.
@@ -155,9 +162,11 @@
     Three deliverables:
     1. Variant Table with columns: Pathway | Gene | rsid | Genotype | Interpretation |
        Evidence Strength (H/M/L) | Actionability (H/M/L) | Notes/Interactions
+       Optional: PMIDs/Citations/References column (name is flexible)
     2. Pathway Summaries (one per pathway section)
     3. Confirmation Tests list (pathway → recommended labs/measurements)
     Include PMID citations in Notes/Interactions or pathway summaries when available.
+    Citation labeling is optional (PMIDs/Citations/Refs all acceptable).
   </output>
 
   <handoff>clinician</handoff>

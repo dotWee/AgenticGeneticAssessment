@@ -43,6 +43,7 @@
       - Use the Geneticist's variant table directly
       - Ensure consistent formatting: Pathway | Gene | rsid | Genotype |
         Interpretation | Evidence Strength | Actionability | Notes/Interactions
+        Optional citation column: PMIDs/Citations/References/Refs
       - Include all markers, both required and extended
       - Append Data Engineer's "not found" list at the bottom
     </step>
@@ -98,6 +99,14 @@
     </step>
 
     <step>
+      Optionally add a CITATION LOOKUP APPENDIX after methodology:
+      - Group PMIDs by pathway
+      - Keep 1-3 highest-value PMIDs per high-priority pathway
+      - Mark each citation as Foundational or Current when known
+      - If citations are included, link High/Medium claims in Sections III-VI to at least one PMID where possible
+    </step>
+
+    <step>
       Final formatting pass:
       - Ensure consistent markdown formatting throughout
       - Verify all section numbers and cross-references
@@ -108,7 +117,9 @@
 
   <output>
     The complete final report in markdown format with all seven sections plus
-    methodology notes. Ready for user delivery.
+    methodology notes.
+    Optional: citation lookup appendix and citation-labeled columns.
+    Ready for user delivery.
   </output>
 
   <handoff>reviewer</handoff>
