@@ -67,7 +67,9 @@ Phase 1 (parallel):  Data Engineer ─┤
     - State what would resolve the ambiguity
     - Do not guess — propagate the uncertainty downstream
 
-8. **Use PubMed evidence when applicable.** Geneticist, Clinician, and Reviewer
+8. **Data location.** Ask the user to save their genotype file in `data/` and reference it by relative path. The Data Engineer should request this before parsing.
+
+9. **Use PubMed evidence when applicable.** Geneticist, Clinician, and Reviewer
    should use the PubMed MCP tools to verify High/Medium evidence claims and
    attach PMID citations when available. If no clear citation is found, note
    the gap and downgrade evidence as needed.

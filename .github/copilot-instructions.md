@@ -23,4 +23,4 @@ This is a multi-agent workflow for genetics-informed health assessment using VS 
 
 - `knowledge/variant-reference.md` — rsID reference tables by pathway
 - `knowledge/lab-reference.md` — Confirmatory lab tests by pathway
-- `sample-data/example-genotype.tsv` — Example genotype file for testing
+- `data/example-genotype.tsv` — Example genotype file for testing

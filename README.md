@@ -90,7 +90,7 @@ AgenticGeneticAssesment/
 ├── knowledge/
 │   ├── variant-reference.md        # rsID reference tables by pathway
 │   └── lab-reference.md            # Confirmatory lab tests by pathway
-├── sample-data/
+├── data/
 │   └── example-genotype.tsv        # Example genotype file for testing
 ├── specialists.code-snippets.json  # VS Code snippets for quick insertion
 ├── instructions.md                 # Global workflow instructions
@@ -132,7 +132,7 @@ Start two Copilot Chat sessions (or run sequentially):
 **Session B: Data Engineer**
 
 1. Paste the contents of `specialists/data-engineer.xml` into Copilot Chat
-2. Provide your genotype file (CSV/TSV)
+2. Save your genotype file in `data/` (CSV/TSV) and provide the file name or path
 3. Save the dataset quality report and clean data index
 
 #### Phase 2 — Geneticist

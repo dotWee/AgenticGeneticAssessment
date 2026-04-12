@@ -17,6 +17,12 @@
 
   <sequence>
     <step>
+      Ask the user to save their genotype file in `data/` and provide the file
+      name or path (e.g., data/example-genotype.tsv). If it is elsewhere, ask
+      them to move or copy it into `data/` before proceeding.
+    </step>
+
+    <step>
       Detect file format (CSV vs TSV). Parse the header row, stripping any
       comment markers (e.g., "# rsid" → "rsid"). Validate that the expected
       columns are present: rsid, chromosome, position, genotype.
