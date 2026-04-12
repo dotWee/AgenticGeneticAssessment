@@ -1,6 +1,6 @@
 # Global Workflow Instructions — Agentic Genetic Assessment
 
-This file provides concise global instructions for the multi-agent genetic assessment workflow. All specialists defined in `specialists/` must follow these guidelines.
+This file provides concise global instructions for the multi-agent genetic assessment workflow. All specialists defined in `specialists/` must follow these guidelines, regardless of whether you run the workflow with Copilot, Codex, Claude Code, or OpenCode.
 
 ## Overview
 
@@ -20,7 +20,7 @@ This workflow splits a genetics-informed health assessment into **7 parallel-cap
 
 ## Parallelism Rules
 
-```
+```text
 Phase 1 (parallel):  Interviewer ──┐
                                     ├──→ Phase 3: Clinician
 Phase 1 (parallel):  Data Engineer ─┤
@@ -91,3 +91,25 @@ Phase 1 (parallel):  Data Engineer ─┤
 - **context7** — Fetch up-to-date documentation on genetics databases, SNP references, clinical guidelines. Available to Geneticist and Clinician.
 - **pubmed** — PubMed/PMC search and fetch (metadata, abstracts, full text when available).
   Use for evidence checks and PMID citations. Available to Geneticist, Clinician, and Reviewer.
+
+## Harness Configuration Mapping
+
+Use these files to keep MCP and subagent behavior aligned across harnesses:
+
+- VS Code / Copilot MCP: `.vscode/mcp.json`
+- Claude Code MCP: `.mcp.json`
+- Codex MCP: `.codex/config.toml`
+- OpenCode MCP: `opencode.json`
+
+Subagent definitions:
+
+- Claude Code subagents: `.claude/agents/`
+- Codex custom agents: `.codex/agents/`
+- OpenCode agents: `.opencode/agents/`
+
+Shared cross-harness instructions:
+
+- `AGENTS.md` (vendor-neutral)
+- `CLAUDE.md` (Claude import wrapper for AGENTS)
+
+For setup details and source doc links, see [HARNESS-COMPATIBILITY.md](HARNESS-COMPATIBILITY.md).

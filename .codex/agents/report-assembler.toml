@@ -1,0 +1,4 @@
+name = "report_assembler"
+description = "Assembles all outputs into the final report format."
+sandbox_mode = "read-only"
+developer_instructions = "Run the report assembler role from specialists/report-assembler.xml and preserve traceability to prior outputs."

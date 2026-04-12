@@ -1,6 +1,6 @@
 # Agentic Genetic Assessment
 
-A multi-agent workflow for genetics-informed health optimization, designed for use with VS Code and GitHub Copilot Chat. Based on the [AgenticWorkflow](https://github.com/ant3869/AgenticWorkflow/) pattern.
+A multi-agent workflow for genetics-informed health optimization that can run in multiple agent harnesses, including VS Code + GitHub Copilot Chat, OpenAI Codex, Anthropic Claude Code, and OpenCode. Based on the [AgenticWorkflow](https://github.com/ant3869/AgenticWorkflow/) pattern.
 
 ## What This Is
 
@@ -10,7 +10,7 @@ This project splits a comprehensive genetic health assessment (originally a sing
 
 ## Architecture
 
-```
+```text
 ┌─────────────────────────────────────────────────────────────────┐
 │                        PHASE 1 (parallel)                       │
 │                                                                 │
@@ -72,13 +72,25 @@ This project splits a comprehensive genetic health assessment (originally a sing
 
 ## Project Structure
 
-```
+```text
 AgenticGeneticAssesment/
 ├── .github/
-│   └── copilot-instructions.md     # Copilot custom instructions
+│   └── copilot-instructions.md     # Copilot-specific instructions (still supported)
+├── .claude/
+│   └── agents/                     # Claude Code project subagents
+├── .codex/
+│   ├── config.toml                 # Codex MCP + agent runtime config
+│   └── agents/                     # Codex custom subagents
+├── .opencode/
+│   └── agents/                     # OpenCode project agents/subagents
 ├── .vscode/
-│   ├── mcp.json                    # MCP server configuration
+│   ├── mcp.json                    # VS Code MCP configuration
 │   └── settings.json               # Editor settings
+├── .mcp.json                       # Claude Code project MCP configuration
+├── AGENTS.md                       # Shared vendor-neutral agent instructions
+├── CLAUDE.md                       # Claude Code instructions (imports AGENTS.md)
+├── HARNESS-COMPATIBILITY.md        # Cross-tool setup and mapping details
+├── opencode.json                   # OpenCode project configuration
 ├── specialists/
 │   ├── interviewer.xml             # Phase 1: User intake
 │   ├── data-engineer.xml           # Phase 1: Genotype parsing
@@ -103,36 +115,56 @@ AgenticGeneticAssesment/
 
 ### Prerequisites
 
-- VS Code with GitHub Copilot Chat
-- Node.js 18+ (for MCP servers)
+- One supported harness: GitHub Copilot, OpenAI Codex, Anthropic Claude Code, or OpenCode
+- Node.js 18+ (for local MCP servers, if needed)
 
 ### Setup
 
 1. **Open this folder in VS Code.**
 
-2. **Install MCP servers** (optional but recommended):
-   The `.vscode/mcp.json` configures the PubMed MCP server for evidence lookups
-   (search, metadata, abstracts, full text when available). VS Code will launch it
-   automatically on reload.
+2. **Configure MCP servers** (optional but recommended):
+   This repository includes harness-specific MCP config files that all point to the
+   same evidence/documentation servers (`context7` and `pubmed`):
 
-3. **Copy VS Code snippets** (optional):
+   - VS Code/Copilot: `.vscode/mcp.json`
+   - Claude Code: `.mcp.json`
+   - Codex: `.codex/config.toml`
+   - OpenCode: `opencode.json`
+
+3. **Copy VS Code snippets** (optional, Copilot only):
    Copy `specialists.code-snippets.json` to `.vscode/` to enable `/interviewer`, `/data-engineer`, etc. as quick-insert snippets in Copilot Chat.
+
+### Harness-Specific Bootstrapping
+
+- **GitHub Copilot (VS Code):**
+   Use `.github/copilot-instructions.md` and the specialist XML files directly.
+
+- **OpenAI Codex:**
+   Run Codex in the repository root so `.codex/config.toml`, `.codex/agents/`, and `AGENTS.md` are discovered.
+
+- **Anthropic Claude Code:**
+   Run Claude in the repository root so `.mcp.json`, `.claude/agents/`, and `CLAUDE.md` are loaded.
+
+- **OpenCode:**
+   Run OpenCode in the repository root so `opencode.json` and `.opencode/agents/` are active.
+
+See [HARNESS-COMPATIBILITY.md](HARNESS-COMPATIBILITY.md) for exact mapping and doc references.
 
 ### Running the Workflow
 
 #### Phase 1 — Parallel Intake + Data Processing
 
-Start two Copilot Chat sessions (or run sequentially):
+Start two agent sessions (or run sequentially):
 
-**Session A: Interviewer**
+#### Session A: Interviewer
 
-1. Paste the contents of `specialists/interviewer.xml` into Copilot Chat
+1. Paste the contents of `specialists/interviewer.xml` into your agent chat
 2. The agent will walk through Sections A–C of the interview
 3. Save the structured intake summary
 
-**Session B: Data Engineer**
+#### Session B: Data Engineer
 
-1. Paste the contents of `specialists/data-engineer.xml` into Copilot Chat
+1. Paste the contents of `specialists/data-engineer.xml` into your agent chat
 2. Save your genotype file in `data/` (CSV/TSV) and provide the file name or path
 3. Save the dataset quality report and clean data index
 
@@ -239,7 +271,7 @@ The workflow analyzes **40+ key rsIDs** across these pathways (and expands beyon
 
 - **Add markers:** Edit the Data Engineer's rsid checklist and the Geneticist's interpretation rules
 - **Add pathways:** Add entries to `knowledge/variant-reference.md` and update the Report Assembler's pathway list
-- **Change tools:** Edit `<tools>` in each specialist XML and update `.vscode/mcp.json`
+- **Change tools:** Edit `<tools>` in each specialist XML and update all harness MCP configs (`.vscode/mcp.json`, `.mcp.json`, `.codex/config.toml`, `opencode.json`)
 - **Adjust report format:** Modify the Report Assembler's sequence steps
 
 ## Disclaimer
@@ -249,4 +281,4 @@ This workflow produces **educational genetic interpretation, not medical advice*
 ## Credits
 
 - Agentic workflow pattern inspired by [ant3869/AgenticWorkflow](https://github.com/ant3869/AgenticWorkflow/)
-- Designed for use with GitHub Copilot Chat and the Model Context Protocol (MCP)
+- Designed for use with GitHub Copilot Chat, OpenAI Codex, Anthropic Claude Code, OpenCode, and the Model Context Protocol (MCP)

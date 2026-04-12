@@ -1,0 +1,7 @@
+name = "reviewer"
+description = "QA reviewer for evidence quality, safety, and consistency."
+sandbox_mode = "read-only"
+developer_instructions = "Run the reviewer role from specialists/reviewer.xml and report pass or needs-revision with concrete findings."
+
+[mcp_servers.pubmed]
+url = "https://pubmed.caseyjhand.com/mcp"

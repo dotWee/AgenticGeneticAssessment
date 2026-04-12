@@ -1,0 +1,10 @@
+name = "geneticist"
+description = "Variant interpretation specialist with evidence-aware output."
+sandbox_mode = "read-only"
+developer_instructions = "Run the geneticist role from specialists/geneticist.xml and keep claims conditional and evidence graded."
+
+[mcp_servers.context7]
+url = "https://mcp.context7.com/mcp"
+
+[mcp_servers.pubmed]
+url = "https://pubmed.caseyjhand.com/mcp"

@@ -1,0 +1,4 @@
+name = "data_engineer"
+description = "Parses and validates genotype CSV or TSV files."
+sandbox_mode = "read-only"
+developer_instructions = "Run the data engineer role from specialists/data-engineer.xml and produce a data quality and completeness output."

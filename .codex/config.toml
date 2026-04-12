@@ -1,0 +1,9 @@
+[agents]
+max_threads = 6
+max_depth = 1
+
+[mcp_servers.context7]
+url = "https://mcp.context7.com/mcp"
+
+[mcp_servers.pubmed]
+url = "https://pubmed.caseyjhand.com/mcp"

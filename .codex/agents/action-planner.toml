@@ -1,0 +1,4 @@
+name = "action_planner"
+description = "Builds staged action and lab plan based on clinical priorities."
+sandbox_mode = "read-only"
+developer_instructions = "Run the action planner role from specialists/action-planner.xml and return clear staged steps with measurements."

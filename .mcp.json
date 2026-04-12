@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "context7": {
+      "type": "http",
+      "url": "https://mcp.context7.com/mcp"
+    },
+    "pubmed": {
+      "type": "http",
+      "url": "https://pubmed.caseyjhand.com/mcp"
+    }
+  }
+}
