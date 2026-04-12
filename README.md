@@ -60,15 +60,15 @@ This project splits a comprehensive genetic health assessment (originally a sing
 
 ## Agent Roster
 
-| # | Agent | File | Role | Can Parallelize With |
-|---|-------|------|------|---------------------|
-| 1 | Interviewer | `specialists/interviewer.xml` | Structured intake interview (Sections A–C) | Data Engineer |
-| 2 | Data Engineer | `specialists/data-engineer.xml` | Parse, normalize, validate genotype CSV/TSV | Interviewer |
-| 3 | Geneticist | `specialists/geneticist.xml` | Variant extraction & functional interpretation | — |
-| 4 | Clinician | `specialists/clinician.xml` | Phenotype-genotype correlation & hypotheses | — |
-| 5 | Action Planner | `specialists/action-planner.xml` | Staged action plan & lab recommendations | — |
-| 6 | Report Assembler | `specialists/report-assembler.xml` | Compile final 7-section report | — |
-| 7 | Reviewer | `specialists/reviewer.xml` | QA: evidence quality, safety, consistency | — |
+| #   | Agent            | File                               | Role                                           | Can Parallelize With |
+| --- | ---------------- | ---------------------------------- | ---------------------------------------------- | -------------------- |
+| 1   | Interviewer      | `specialists/interviewer.xml`      | Structured intake interview (Sections A–C)     | Data Engineer        |
+| 2   | Data Engineer    | `specialists/data-engineer.xml`    | Parse, normalize, validate genotype CSV/TSV    | Interviewer          |
+| 3   | Geneticist       | `specialists/geneticist.xml`       | Variant extraction & functional interpretation | —                    |
+| 4   | Clinician        | `specialists/clinician.xml`        | Phenotype-genotype correlation & hypotheses    | —                    |
+| 5   | Action Planner   | `specialists/action-planner.xml`   | Staged action plan & lab recommendations       | —                    |
+| 6   | Report Assembler | `specialists/report-assembler.xml` | Compile final 7-section report                 | —                    |
+| 7   | Reviewer         | `specialists/reviewer.xml`         | QA: evidence quality, safety, consistency      | —                    |
 
 ## Project Structure
 
@@ -109,10 +109,12 @@ AgenticGeneticAssesment/
 
 1. **Open this folder in VS Code.**
 
-2. **Install MCP servers** (optional but recommended):  
-   The `.vscode/mcp.json` configures `clear-thought` and `context7`. VS Code will launch them automatically on reload.
+2. **Install MCP servers** (optional but recommended):
+   The `.vscode/mcp.json` configures the PubMed MCP server for evidence lookups
+   (search, metadata, abstracts, full text when available). VS Code will launch it
+   automatically on reload.
 
-3. **Copy VS Code snippets** (optional):  
+3. **Copy VS Code snippets** (optional):
    Copy `specialists.code-snippets.json` to `.vscode/` to enable `/interviewer`, `/data-engineer`, etc. as quick-insert snippets in Copilot Chat.
 
 ### Running the Workflow
@@ -122,11 +124,13 @@ AgenticGeneticAssesment/
 Start two Copilot Chat sessions (or run sequentially):
 
 **Session A: Interviewer**
+
 1. Paste the contents of `specialists/interviewer.xml` into Copilot Chat
 2. The agent will walk through Sections A–C of the interview
 3. Save the structured intake summary
 
 **Session B: Data Engineer**
+
 1. Paste the contents of `specialists/data-engineer.xml` into Copilot Chat
 2. Provide your genotype file (CSV/TSV)
 3. Save the dataset quality report and clean data index
@@ -136,12 +140,16 @@ Start two Copilot Chat sessions (or run sequentially):
 1. Clear chat context
 2. Paste `specialists/geneticist.xml` + the Data Engineer's output
 3. The agent produces: variant table, pathway summaries, confirmation tests
+4. Use the PubMed MCP tools to confirm evidence strength and capture key PMIDs
+   for High/Medium claims
 
 #### Phase 3 — Clinician
 
 1. Clear chat context
 2. Paste `specialists/clinician.xml` + the Interviewer's intake summary + the Geneticist's output
 3. The agent produces: clinical hypotheses, safety flags, prioritized findings
+4. Use the PubMed MCP tools to validate High/Medium hypotheses and cite PMIDs
+   where possible
 
 #### Phase 4 — Action Planner
 
@@ -159,8 +167,17 @@ Start two Copilot Chat sessions (or run sequentially):
 
 1. Clear chat context
 2. Paste `specialists/reviewer.xml` + the assembled report
-3. The agent checks for over-interpretation, safety issues, consistency
-4. If "Pass" → deliver report. If "Needs revision" → send back to Report Assembler.
+3. Spot-check High-evidence claims with PubMed MCP; flag weak or missing citations
+4. The agent checks for over-interpretation, safety issues, consistency
+5. If "Pass" → deliver report. If "Needs revision" → send back to Report Assembler.
+
+### PubMed Evidence Support
+
+Use the PubMed MCP server to support evidence checks and citations:
+
+- Search for gene/SNP associations and lab test evidence
+- Fetch abstracts/metadata and capture PMIDs for High/Medium claims
+- Pull full text only when open access and needed
 
 ### Using with a Single Chat Session
 
@@ -170,15 +187,15 @@ You can also run the entire workflow in a single long session by pasting special
 
 The assembled report contains:
 
-| Section | Content |
-|---------|---------|
-| I. Executive Summary | 10–20 bullet top findings + highest ROI next steps |
-| II. Interview-Based Personalization | Goals, constraints, key symptoms, hypotheses |
-| III. Variant Table | All markers: Pathway, Gene, rsid, Genotype, Interpretation, Evidence, Actionability |
-| IV. Pathway Deep Dives | 9 pathway sections with genetics + clinical correlation + interactions |
-| V. Action Plan | Staged: Start Now / Next 30 Days / Next 90 Days |
-| VI. Lab Recommendations | Conditional: "If genotype + symptoms → labs" |
-| VII. What I Need From You Next | Missing data that would change the plan |
+| Section                             | Content                                                                             |
+| ----------------------------------- | ----------------------------------------------------------------------------------- |
+| I. Executive Summary                | 10–20 bullet top findings + highest ROI next steps                                  |
+| II. Interview-Based Personalization | Goals, constraints, key symptoms, hypotheses                                        |
+| III. Variant Table                  | All markers: Pathway, Gene, rsid, Genotype, Interpretation, Evidence, Actionability |
+| IV. Pathway Deep Dives              | 9 pathway sections with genetics + clinical correlation + interactions              |
+| V. Action Plan                      | Staged: Start Now / Next 30 Days / Next 90 Days                                     |
+| VI. Lab Recommendations             | Conditional: "If genotype + symptoms → labs"                                        |
+| VII. What I Need From You Next      | Missing data that would change the plan                                             |
 
 ## Marker Coverage
 
@@ -203,14 +220,14 @@ The workflow analyzes **40+ key rsIDs** across these pathways (and expands beyon
 
 ## Differences from the Mono-Agent Prompt
 
-| Aspect | Mono-Agent | Multi-Agent |
-|--------|-----------|-------------|
-| Execution | Single sequential prompt | 7 specialists, parallel where possible |
-| Context window | Requires huge context | Each agent gets focused context |
-| Specialization | One prompt does everything | Each agent has domain expertise |
-| Quality control | Self-review | Dedicated Reviewer agent |
-| Reusability | All-or-nothing | Individual agents can be reused/swapped |
-| Maintainability | One massive prompt to edit | Modular files, edit independently |
+| Aspect          | Mono-Agent                 | Multi-Agent                             |
+| --------------- | -------------------------- | --------------------------------------- |
+| Execution       | Single sequential prompt   | 7 specialists, parallel where possible  |
+| Context window  | Requires huge context      | Each agent gets focused context         |
+| Specialization  | One prompt does everything | Each agent has domain expertise         |
+| Quality control | Self-review                | Dedicated Reviewer agent                |
+| Reusability     | All-or-nothing             | Individual agents can be reused/swapped |
+| Maintainability | One massive prompt to edit | Modular files, edit independently       |
 
 ## Customization
 

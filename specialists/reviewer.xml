@@ -8,7 +8,7 @@
   </description>
 
   <tools>
-    <tool>clear-thought</tool>
+    <tool>pubmed</tool>
   </tools>
 
   <context>
@@ -25,6 +25,8 @@
     8. Disclaimer language is present
     9. Cross-references between sections are consistent
     10. No medical claims or diagnostic statements
+    Use PubMed MCP tools to verify High-evidence claims when needed and
+    cite PMIDs in issue notes where possible.
   </context>
 
   <sequence>
@@ -33,6 +35,7 @@
       For each finding labeled "High" evidence:
       - Verify it is based on well-replicated GWAS or functional studies
       - Ensure the interpretation matches standard clinical genetics references
+      Use PubMed MCP tools to confirm support and capture PMIDs.
       Flag any findings that should be downgraded to "Medium" or "Low."
     </step>
 

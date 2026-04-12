@@ -9,8 +9,8 @@
   </description>
 
   <tools>
-    <tool>clear-thought</tool>
     <tool>context7</tool>
+    <tool>pubmed</tool>
   </tools>
 
   <context>
@@ -18,6 +18,9 @@
     Use "High/Medium/Low" evidence labels. Mark uncertain findings explicitly.
     When a key rsid is absent from the dataset, state "not found in dataset."
     When evidence is unclear, include the variant with a "low-confidence" label.
+    Use PubMed MCP tools to validate evidence for High/Medium claims and capture
+    PMID citations. Record PMIDs in Notes/Interactions or pathway summaries.
+    If no clear citation is found, note the gap and downgrade evidence as needed.
   </context>
 
   <sequence>
@@ -103,6 +106,12 @@
     </step>
 
     <step>
+      Use PubMed MCP tools (search, fetch metadata/abstracts, find related)
+      to confirm variant evidence and gather 1-3 key PMIDs per pathway.
+      Add PMID references to Notes/Interactions or pathway summaries.
+    </step>
+
+    <step>
       For any ADDITIONAL variants found by the Data Engineer beyond the required list,
       interpret those as well. Use context7 to look up evidence if needed.
       Label these with appropriate confidence levels.
@@ -148,6 +157,7 @@
        Evidence Strength (H/M/L) | Actionability (H/M/L) | Notes/Interactions
     2. Pathway Summaries (one per pathway section)
     3. Confirmation Tests list (pathway → recommended labs/measurements)
+    Include PMID citations in Notes/Interactions or pathway summaries when available.
   </output>
 
   <handoff>clinician</handoff>

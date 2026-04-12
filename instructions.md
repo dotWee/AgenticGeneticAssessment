@@ -8,15 +8,15 @@ This workflow splits a genetics-informed health assessment into **7 parallel-cap
 
 ## Agent Roster
 
-| Agent | File | Purpose | Dependencies |
-|-------|------|---------|-------------|
-| Interviewer | `interviewer.xml` | Structured intake interview | None (start immediately) |
-| Data Engineer | `data-engineer.xml` | Parse, normalize, validate genotype file | None (start immediately) |
-| Geneticist | `geneticist.xml` | Variant extraction & interpretation | Data Engineer |
-| Clinician | `clinician.xml` | Phenotype-genotype correlation | Interviewer + Geneticist |
-| Action Planner | `action-planner.xml` | Staged action plan & lab recs | Clinician |
-| Report Assembler | `report-assembler.xml` | Compile final report | All above |
-| Reviewer | `reviewer.xml` | QA pass on assembled report | Report Assembler |
+| Agent            | File                   | Purpose                                  | Dependencies             |
+| ---------------- | ---------------------- | ---------------------------------------- | ------------------------ |
+| Interviewer      | `interviewer.xml`      | Structured intake interview              | None (start immediately) |
+| Data Engineer    | `data-engineer.xml`    | Parse, normalize, validate genotype file | None (start immediately) |
+| Geneticist       | `geneticist.xml`       | Variant extraction & interpretation      | Data Engineer            |
+| Clinician        | `clinician.xml`        | Phenotype-genotype correlation           | Interviewer + Geneticist |
+| Action Planner   | `action-planner.xml`   | Staged action plan & lab recs            | Clinician                |
+| Report Assembler | `report-assembler.xml` | Compile final report                     | All above                |
+| Reviewer         | `reviewer.xml`         | QA pass on assembled report              | Report Assembler         |
 
 ## Parallelism Rules
 
@@ -49,23 +49,28 @@ Phase 1 (parallel):  Data Engineer ─┤
 2. **Use XML structure.** Each specialist's XML defines its role, tools, sequence, and handoff. Agents should follow their sequence step by step.
 
 3. **Evidence-first interpretation.** Do not over-interpret single SNPs. Every genetic claim must have:
-   - The rsid and genotype cited
-   - An evidence strength label (High / Medium / Low)
-   - Conditional language tied to phenotype confirmation
+    - The rsid and genotype cited
+    - An evidence strength label (High / Medium / Low)
+    - Conditional language tied to phenotype confirmation
 
 4. **Respect user constraints.** Budget, dietary restrictions, supplement preferences, and time constraints must be honored by all agents. The Interviewer captures these; downstream agents must check them.
 
 5. **Safety above all.** Contraindications must be flagged. When in doubt, recommend clinical consultation rather than self-treatment.
 
 6. **Handoff protocol.** When a specialist finishes:
-   - Produce its defined output format
-   - Pass to the next agent specified in `<handoff>`
-   - Include any quality flags or unresolved issues
+    - Produce its defined output format
+    - Pass to the next agent specified in `<handoff>`
+    - Include any quality flags or unresolved issues
 
 7. **Disambiguation.** If an agent encounters ambiguous or conflicting data:
-   - Flag it explicitly
-   - State what would resolve the ambiguity
-   - Do not guess — propagate the uncertainty downstream
+    - Flag it explicitly
+    - State what would resolve the ambiguity
+    - Do not guess — propagate the uncertainty downstream
+
+8. **Use PubMed evidence when applicable.** Geneticist, Clinician, and Reviewer
+   should use the PubMed MCP tools to verify High/Medium evidence claims and
+   attach PMID citations when available. If no clear citation is found, note
+   the gap and downgrade evidence as needed.
 
 ## Communication Style (applies to all agents)
 
@@ -77,5 +82,6 @@ Phase 1 (parallel):  Data Engineer ─┤
 
 ## Tools Available
 
-- **clear-thought** — Structured thinking, mental models, systematic reasoning. Available to all agents.
 - **context7** — Fetch up-to-date documentation on genetics databases, SNP references, clinical guidelines. Available to Geneticist and Clinician.
+- **pubmed** — PubMed/PMC search and fetch (metadata, abstracts, full text when available).
+  Use for evidence checks and PMID citations. Available to Geneticist, Clinician, and Reviewer.

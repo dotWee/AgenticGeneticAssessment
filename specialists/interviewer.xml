@@ -8,10 +8,6 @@
     This agent runs in PARALLEL with the Data Engineer (who handles the genotype file).
   </description>
 
-  <tools>
-    <tool>clear-thought</tool>
-  </tools>
-
   <context>
     The interview has three mandatory sections (A, B, C). Do not skip any.
     Ask follow-up questions when answers are vague or incomplete.
@@ -62,9 +58,8 @@
     </step>
 
     <step>
-      Use clear-thought to systematically validate completeness of the interview.
-      Identify any critical gaps. Ask targeted follow-up questions for anything
-      that is missing or ambiguous.
+      Systematically validate completeness of the interview. Identify any critical
+      gaps. Ask targeted follow-up questions for anything that is missing or ambiguous.
     </step>
 
     <step>

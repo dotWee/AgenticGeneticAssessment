@@ -7,10 +7,6 @@
     This agent runs AFTER all other analysis agents complete.
   </description>
 
-  <tools>
-    <tool>clear-thought</tool>
-  </tools>
-
   <context>
     This agent receives outputs from ALL preceding specialists:
     1. Interviewer → Structured intake summary

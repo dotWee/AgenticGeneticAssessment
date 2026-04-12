@@ -7,10 +7,6 @@
     This agent runs in PARALLEL with the Interviewer.
   </description>
 
-  <tools>
-    <tool>clear-thought</tool>
-  </tools>
-
   <context>
     The input file has columns: rsid, chromosome, position, genotype.
     Headers may have comment markers (e.g., "# rsid").

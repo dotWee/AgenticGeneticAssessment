@@ -10,8 +10,8 @@
   </description>
 
   <tools>
-    <tool>clear-thought</tool>
     <tool>context7</tool>
+    <tool>pubmed</tool>
   </tools>
 
   <context>
@@ -24,6 +24,8 @@
     - Symptoms, labs, and history either SUPPORT or WEAKEN a genetic signal.
     - Interactions between pathways matter more than individual SNPs.
     - Never recommend treatment based on genetics alone without phenotype validation.
+    Use PubMed MCP tools to validate key genotype-phenotype links and adjust
+    confidence levels. Include PMID citations for High/Medium hypotheses when available.
   </context>
 
   <sequence>
@@ -91,8 +93,14 @@
     </step>
 
     <step>
-      Use clear-thought to identify CLINICAL HYPOTHESES — testable statements
-      that connect genotype + phenotype:
+      Use PubMed MCP tools (search, fetch metadata/abstracts, find related)
+      to confirm or downgrade evidence for high-impact pathways.
+      Capture PMIDs for High/Medium confidence hypotheses.
+    </step>
+
+    <step>
+      Identify CLINICAL HYPOTHESES — testable statements that connect genotype +
+      phenotype:
       Example: "HYPOTHESIS: User's reported afternoon fatigue + MTHFR C677T heterozygous
       + no B12/folate labs → possible suboptimal methylation. TEST: Check homocysteine,
       B12, folate. If elevated homocysteine, consider methylfolate + methylB12."
@@ -133,6 +141,7 @@
     3. Safety flags and contraindications
     4. Tiered priority list
     5. Key unknowns requiring further data
+    Include PMIDs for High/Medium hypotheses when available.
   </output>
 
   <handoff>action-planner</handoff>

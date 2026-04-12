@@ -8,10 +8,6 @@
     This agent runs AFTER the Clinician completes.
   </description>
 
-  <tools>
-    <tool>clear-thought</tool>
-  </tools>
-
   <context>
     This agent receives:
     1. The Clinician's clinical correlation report (hypotheses, priorities, safety flags)
